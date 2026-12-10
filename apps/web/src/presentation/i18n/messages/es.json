@@ -50,6 +50,7 @@
     "signOut": "Cerrar sesión"
   },
   "login": {
+    "devLogin": "Acceso de desarrollo (solo local)",
     "signIn": "Entrar con Google",
     "tryDifferentAccount": "Probar con otra cuenta",
     "accessDenied": "Esta cuenta de Google no está autorizada para acceder a esta aplicación."

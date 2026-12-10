@@ -5,9 +5,11 @@ import { useTranslation } from 'react-i18next';
 interface LoginFormProps {
   accessDenied: boolean;
   action: () => Promise<void>;
+  /** Present only when local dev login is enabled (development with AUTH_DEV_LOGIN=true). */
+  devLoginAction?: () => Promise<void>;
 }
 
-export function LoginForm({ accessDenied, action }: LoginFormProps) {
+export function LoginForm({ accessDenied, action, devLoginAction }: LoginFormProps) {
   const { t } = useTranslation();
 
   return (
@@ -36,6 +38,17 @@ export function LoginForm({ accessDenied, action }: LoginFormProps) {
             {accessDenied ? t('login.tryDifferentAccount') : t('login.signIn')}
           </button>
         </form>
+
+        {devLoginAction ? (
+          <form action={devLoginAction} className="w-full" data-testid="dev-login-form">
+            <button
+              type="submit"
+              className="w-full rounded-lg border border-dashed border-amber-400 bg-amber-50 px-5 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-100 transition-colors"
+            >
+              {t('login.devLogin')}
+            </button>
+          </form>
+        ) : null}
       </div>
     </div>
   );

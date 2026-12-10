@@ -194,6 +194,23 @@ The app is protected with Google OAuth via [Auth.js v5](https://authjs.dev). Onl
 4. Copy the **Client ID** → `AUTH_GOOGLE_ID`
 5. Copy the **Client Secret** → `AUTH_GOOGLE_SECRET`
 
+### Dev login (local development only)
+
+To run the app locally without Google OAuth credentials, enable the dev login in `apps/web/.env`:
+
+```bash
+AUTH_DEV_LOGIN=true
+AUTH_DEV_LOGIN_EMAIL=dev@localhost   # optional, this is the default
+ALLOWED_EMAILS=dev@localhost         # the dev email must be allowlisted, like any other user
+AUTH_SECRET=<any random string>
+```
+
+Then run `pnpm dev`. The login page shows an extra **Dev login (local only)** button next to the Google one; it signs you in as the dev user through the normal session path, so the middleware and the `ALLOWED_EMAILS` check still apply (a dev email that is not allowlisted is denied).
+
+- It only exists when `NODE_ENV=development` **and** `AUTH_DEV_LOGIN=true`. It is never registered in production builds (`next build` / `next start`, Vercel), even if the variable is set, and the server logs a warning when it is active.
+- The dev session has no Google tokens, so Google Drive backup still needs a real Google login.
+- Never put the dev email in the production `ALLOWED_EMAILS` and never set `AUTH_DEV_LOGIN` in Vercel.
+
 ### Generating AUTH_SECRET
 
 ```bash
