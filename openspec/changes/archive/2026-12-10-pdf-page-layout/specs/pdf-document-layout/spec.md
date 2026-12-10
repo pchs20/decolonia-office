@@ -1,0 +1,76 @@
+## ADDED Requirements
+
+### Requirement: Item rows are never split across pages
+Budget and invoice PDFs SHALL render each job item row (title, description, quantity, unit price and total) as an unsplittable unit. When a row does not fit in the space remaining on a page, the whole row SHALL move to the next page instead of continuing there.
+
+#### Scenario: Long description does not fit at the bottom of a page
+- **WHEN** a job item's title and description are taller than the space remaining on the current page
+- **THEN** the entire row, including its numeric columns, starts at the top of the next page and no part of its text remains on the previous page
+
+#### Scenario: Row taller than a full page
+- **WHEN** a single job item is taller than the usable height of one page
+- **THEN** the PDF still renders the complete item text (the row may continue onto following pages) and rendering does not fail or drop content
+
+#### Scenario: Short items are unaffected
+- **WHEN** all job item rows fit on the first page
+- **THEN** rows keep their existing order, spacing and values
+
+### Requirement: Closing block stays together
+Budget and invoice PDFs SHALL render the closing block (payment details when present, subtotal, tax, total and, for budgets, the coverage disclaimer) as one unsplittable unit placed after the last item. If the block does not fit in the space remaining on the page, the whole block SHALL move to the next page. The block SHALL NOT be split between its parts, and the disclaimer SHALL NOT appear alone on a page when the totals are on a previous page.
+
+#### Scenario: Closing block does not fit after the last item
+- **WHEN** the last job item ends near the bottom of a page and the closing block would not fit below it
+- **THEN** the last item row, the payment details, subtotal, tax, total and disclaimer all appear together on the next page, so the closing block is never on a page without at least one item above it
+
+#### Scenario: Disclaimer is never orphaned
+- **WHEN** a budget PDF is rendered with enough items that the disclaimer would not fit on the same page as the totals
+- **THEN** the totals and the disclaimer appear on the same page
+
+#### Scenario: Totals are never split
+- **WHEN** a budget or invoice PDF spans multiple pages
+- **THEN** the subtotal, tax and total lines always appear on the same page
+
+#### Scenario: Invoice closing block
+- **WHEN** an invoice PDF is rendered
+- **THEN** its payment details and totals are kept together as one unit and no disclaimer is rendered
+
+### Requirement: Items table header repeats on continuation pages
+When the items table continues onto additional pages, the PDF SHALL repeat the table column header row (description, quantity, unit price and total, limited to the columns shown) at the top of each continuation page.
+
+#### Scenario: Items span two pages
+- **WHEN** job items continue onto a second page
+- **THEN** the second page begins with the same column header row used on the first page, followed by the remaining items
+
+#### Scenario: Single-page document
+- **WHEN** all items fit on the first page
+- **THEN** the column header appears once, on the first page
+
+#### Scenario: Header row stays aligned with the columns
+- **WHEN** the table shows only some optional columns (for example no quantity or unit price)
+- **THEN** the repeated header row shows exactly the same columns as the first page header
+
+### Requirement: Per-page footer with document identity and page count
+Every page of a budget or invoice PDF SHALL show a footer containing the localized document type, the document number, and the page position in the form "Page X of Y" in the PDF locale. The footer SHALL NOT overlap page content.
+
+#### Scenario: Footer on every page
+- **WHEN** a budget or invoice PDF has more than one page
+- **THEN** each page shows the document type and number and its own page number out of the total page count
+
+#### Scenario: Single-page document footer
+- **WHEN** a PDF has only one page
+- **THEN** the footer shows "Page 1 of 1" in the PDF locale together with the document type and number
+
+#### Scenario: Localized page label
+- **WHEN** the PDF is rendered in Spanish, Catalan or English
+- **THEN** the footer wording ("Página X de Y", "Pàgina X de Y", "Page X of Y") uses the corresponding locale
+
+#### Scenario: Footer does not collide with content
+- **WHEN** a page is filled with items
+- **THEN** content stops above the footer area and never overlaps it
+
+### Requirement: First-page identity blocks are not repeated
+The accent bar and the issuer/client/document header SHALL be rendered on the first page only; continuation pages SHALL rely on the repeated table header and the footer for context.
+
+#### Scenario: Continuation page content
+- **WHEN** a PDF has a second page
+- **THEN** the second page does not contain the issuer, client or document image header and does not render the accent bar
