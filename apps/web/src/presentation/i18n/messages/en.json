@@ -395,7 +395,8 @@
     "total": "Total",
     "paymentMethod": "Payment method",
     "bankTransfer": "Bank transfer",
-    "disclaimer": "Construction-sector public liability insurance"
+    "disclaimer": "Construction-sector public liability insurance",
+    "pageOf": "Page {page} of {total}"
   },
   "dashboard": {
     "newBudget": "+ New budget",

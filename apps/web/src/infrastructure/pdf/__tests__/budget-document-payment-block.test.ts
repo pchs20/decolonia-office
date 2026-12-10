@@ -35,7 +35,8 @@ const labels = {
   total: "Total",
   paymentMethod: "Forma de pago",
   bankTransfer: "Transferencia bancaria",
-  disclaimer: "Seguro de responsabilidad civil ámbito de construcción"
+  disclaimer: "Seguro de responsabilidad civil ámbito de construcción",
+  pageOf: "Página {page} de {total}"
 };
 
 const localizedLabels = [
