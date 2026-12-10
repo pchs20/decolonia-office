@@ -1,19 +1,12 @@
 import NextAuth from "next-auth";
-import Google from "next-auth/providers/google";
 import { allowedEmails } from "@/lib/allowed-emails";
+import { buildAuthProviders } from "@/lib/auth-providers";
+import { warnIfDevLoginEnabled } from "@/lib/dev-login";
+
+warnIfDevLoginEnabled();
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [
-    Google({
-      authorization: {
-        params: {
-          prompt: "consent",
-          access_type: "offline",
-          scope: "openid email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets"
-        }
-      }
-    })
-  ],
+  providers: buildAuthProviders(),
   pages: {
     signIn: "/login",
     error: "/login",

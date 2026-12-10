@@ -50,6 +50,7 @@
     "signOut": "Tancar sessió"
   },
   "login": {
+    "devLogin": "Accés de desenvolupament (només local)",
     "signIn": "Entrar amb Google",
     "tryDifferentAccount": "Prova amb un altre compte",
     "accessDenied": "Aquest compte de Google no està autoritzat per accedir a aquesta aplicació."

@@ -1,4 +1,7 @@
+import { redirect } from "next/navigation";
 import { signIn } from "@/auth";
+import { isDevLoginEnabled } from "@/lib/dev-login";
+import { runDevLogin } from "@/lib/dev-login-action";
 import { LoginForm } from "@/presentation/components/LoginForm";
 
 export default async function LoginPage({
@@ -14,7 +17,15 @@ export default async function LoginPage({
     await signIn("google", { redirectTo: "/" });
   };
 
-  return <LoginForm accessDenied={accessDenied} action={action} />;
+  // Local development only: the action does not exist unless dev login is enabled.
+  const devLoginAction = isDevLoginEnabled()
+    ? async () => {
+        "use server";
+        await runDevLogin({ signIn, redirect });
+      }
+    : undefined;
+
+  return <LoginForm accessDenied={accessDenied} action={action} devLoginAction={devLoginAction} />;
 }
 
 
