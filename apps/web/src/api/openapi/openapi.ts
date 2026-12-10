@@ -1076,6 +1076,116 @@ export function getOpenApiDocument() {
           }
         }
       },
+      "/api/budgets/preview-pdf": {
+        post: {
+          tags: ["Budgets"],
+          summary: "Render a PDF preview from an unsaved budget draft",
+          description:
+            "Renders the PDF of the draft with the same components as the export. Nothing is stored and amounts are calculated on the server; any totals in the body are ignored.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["clientSnapshot", "workerSnapshot"],
+                  properties: {
+                    number: { type: "string" },
+                    clientSnapshot: { type: "object" },
+                    workerSnapshot: { type: "object" },
+                    taxId: { type: "string", nullable: true },
+                    pricingMode: { type: "string", enum: ["computed", "manual-subtotal"] },
+                    manualSubtotalAmount: { type: "number", nullable: true },
+                    deliveredAt: { type: "string", format: "date-time", description: "Delivery date; defaults to today" },
+                    items: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        required: ["title"],
+                        properties: {
+                          title: { type: "string" },
+                          description: { type: "string", nullable: true },
+                          quantity: { type: "number", nullable: true },
+                          unitPrice: { type: "number", nullable: true },
+                          totalPrice: { type: "number", nullable: true }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          responses: {
+            "200": {
+              description: "PDF file",
+              content: {
+                "application/pdf": {
+                  schema: { type: "string", format: "binary" }
+                }
+              }
+            },
+            "400": { description: "Invalid draft" },
+            "401": { description: "Not authenticated" },
+            "413": { description: "Draft too large" }
+          }
+        }
+      },
+      "/api/invoices/preview-pdf": {
+        post: {
+          tags: ["Invoices"],
+          summary: "Render a PDF preview from an unsaved invoice draft",
+          description:
+            "Renders the PDF of the draft with the same components as the export. Nothing is stored and amounts are calculated on the server; any totals in the body are ignored.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["clientSnapshot", "workerSnapshot"],
+                  properties: {
+                    number: { type: "string" },
+                    clientSnapshot: { type: "object" },
+                    workerSnapshot: { type: "object" },
+                    taxId: { type: "string", nullable: true },
+                    pricingMode: { type: "string", enum: ["computed", "manual-subtotal"] },
+                    manualSubtotalAmount: { type: "number", nullable: true },
+                    issuedAt: { type: "string", format: "date-time", description: "Issue date; defaults to today" },
+                    items: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        required: ["title"],
+                        properties: {
+                          title: { type: "string" },
+                          description: { type: "string", nullable: true },
+                          quantity: { type: "number", nullable: true },
+                          unitPrice: { type: "number", nullable: true },
+                          totalPrice: { type: "number", nullable: true }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          responses: {
+            "200": {
+              description: "PDF file",
+              content: {
+                "application/pdf": {
+                  schema: { type: "string", format: "binary" }
+                }
+              }
+            },
+            "400": { description: "Invalid draft" },
+            "401": { description: "Not authenticated" },
+            "413": { description: "Draft too large" }
+          }
+        }
+      },
       "/api/invoices/{id}/pdf": {
         get: {
           tags: ["Invoices"],

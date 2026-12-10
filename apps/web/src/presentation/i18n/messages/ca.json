@@ -191,8 +191,8 @@
       "fetchFailed": "Error en carregar els pressupostos",
       "createFailed": "Error en crear el pressupost",
       "duplicateConfirm": "Voleu duplicar aquest pressupost? Es crearà un número de pressupost nou.",
-      "duplicateFailed": "Error en duplicar el pressupost"
-      ,"deleteFailed": "Error en eliminar el pressupost"
+      "duplicateFailed": "Error en duplicar el pressupost",
+      "deleteFailed": "Error en eliminar el pressupost"
     },
     "filters": {
       "clientApplied": "Mostrant pressupostos del client seleccionat."
@@ -241,8 +241,8 @@
       "fetchFailed": "Error en carregar les factures",
       "createFailed": "Error en crear la factura",
       "duplicateConfirm": "Voleu duplicar aquesta factura? Es crearà un número de factura nou.",
-      "duplicateFailed": "Error en duplicar la factura"
-      ,"deleteFailed": "Error en eliminar la factura"
+      "duplicateFailed": "Error en duplicar la factura",
+      "deleteFailed": "Error en eliminar la factura"
     },
     "filters": {
       "clientApplied": "Mostrant factures del client seleccionat."
@@ -397,5 +397,23 @@
     "seeAll": "Veure tots →",
     "emptyBudgets": "Encara no hi ha pressupostos.",
     "emptyInvoices": "Encara no hi ha factures."
+  },
+  "documentPreview": {
+    "tabEdit": "Editar",
+    "tabPreview": "Vista prèvia",
+    "tabPreviewWithPages_one": "Vista prèvia ({{count}} pàgina)",
+    "tabPreviewWithPages_other": "Vista prèvia ({{count}} pàgines)",
+    "pages_one": "{{count}} pàgina",
+    "pages_other": "{{count}} pàgines",
+    "updating": "Actualitzant…",
+    "loading": "Generant la vista prèvia…",
+    "error": "No s'ha pogut actualitzar la vista prèvia. Es mostra l'última versió.",
+    "errorEmpty": "No s'ha pogut generar la vista prèvia.",
+    "retry": "Torna-ho a provar",
+    "missing": "Omple el client i el treballador per veure la vista prèvia.",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduir",
+    "zoomReset": "Ajustar a l'amplada",
+    "title": "Vista prèvia del PDF"
   }
 }

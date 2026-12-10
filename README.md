@@ -36,6 +36,7 @@ Overview of recent activity — latest budgets and invoices at a glance, with qu
 - Recalculated subtotal, tax, and total on every item change
 - Track delivered date
 - **Export as PDF** — professional document with issuer block, client block, line items table, and totals; multi-page documents keep item rows and the totals block unsplit, repeat the table header, and show document number and "Page X of Y" in a footer on every page
+- **Live PDF preview** — while creating or editing a budget or invoice, the form shows the real PDF (rendered by the server from the unsaved draft, including the item being typed) with its page count: side by side on wide screens, in an "Edit | Preview" tab on narrower ones, and as whole pages fitted to the width on phones with zoom
 
 ### Invoice Management
 

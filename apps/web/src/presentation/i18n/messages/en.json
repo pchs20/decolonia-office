@@ -195,8 +195,8 @@
       "fetchFailed": "Failed to fetch budgets",
       "createFailed": "Failed to create budget",
       "duplicateConfirm": "Duplicate this budget? A new budget number will be created.",
-      "duplicateFailed": "Failed to duplicate budget"
-      ,"deleteFailed": "Failed to delete budget"
+      "duplicateFailed": "Failed to duplicate budget",
+      "deleteFailed": "Failed to delete budget"
     },
     "filters": {
       "clientApplied": "Showing budgets for selected client."
@@ -245,8 +245,8 @@
       "fetchFailed": "Failed to fetch invoices",
       "createFailed": "Failed to create invoice",
       "duplicateConfirm": "Duplicate this invoice? A new invoice number will be created.",
-      "duplicateFailed": "Failed to duplicate invoice"
-      ,"deleteFailed": "Failed to delete invoice"
+      "duplicateFailed": "Failed to duplicate invoice",
+      "deleteFailed": "Failed to delete invoice"
     },
     "filters": {
       "clientApplied": "Showing invoices for selected client."
@@ -290,7 +290,7 @@
     },
     "errors": {
       "noPrimaryWorker": "No primary worker configured. Please configure a worker as primary in",
-      "noPrimaryWorkerLink": "Settings \u2192 Workers",
+      "noPrimaryWorkerLink": "Settings → Workers",
       "primaryWorkerFailed": "Failed to load primary worker. Please ensure a worker is configured as primary in"
     },
     "snapshot": {
@@ -407,5 +407,23 @@
     "seeAll": "See all →",
     "emptyBudgets": "No budgets yet.",
     "emptyInvoices": "No invoices yet."
+  },
+  "documentPreview": {
+    "tabEdit": "Edit",
+    "tabPreview": "Preview",
+    "tabPreviewWithPages_one": "Preview ({{count}} page)",
+    "tabPreviewWithPages_other": "Preview ({{count}} pages)",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "updating": "Updating…",
+    "loading": "Generating preview…",
+    "error": "The preview could not be updated. The last version is shown.",
+    "errorEmpty": "The preview could not be generated.",
+    "retry": "Try again",
+    "missing": "Fill in the client and the worker to see the preview.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Fit to width",
+    "title": "PDF preview"
   }
 }

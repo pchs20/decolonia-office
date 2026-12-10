@@ -38,6 +38,9 @@ importers:
       next-auth:
         specifier: 5.0.0-beta.31
         version: 5.0.0-beta.31(next@15.5.19(@babel/core@7.29.7)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+      pdfjs-dist:
+        specifier: 4.10.38
+        version: 4.10.38
       pg:
         specifier: ^8.13.1
         version: 8.21.0
@@ -84,9 +87,6 @@ importers:
       jest:
         specifier: ^30.2.0
         version: 30.4.2(@types/node@22.19.21)
-      pdfjs-dist:
-        specifier: ^4.10.38
-        version: 4.10.38
       postcss:
         specifier: ^8.5.15
         version: 8.5.15
