@@ -35,7 +35,7 @@ Overview of recent activity — latest budgets and invoices at a glance, with qu
 - Apply an optional tax from the catalog (e.g., IVA 21%); tax snapshot is materialized at creation
 - Recalculated subtotal, tax, and total on every item change
 - Track delivered date
-- **Export as PDF** — professional document with issuer block, client block, line items table, and totals
+- **Export as PDF** — professional document with issuer block, client block, line items table, and totals; multi-page documents keep item rows and the totals block unsplit, repeat the table header, and show document number and "Page X of Y" in a footer on every page
 
 ### Invoice Management
 

@@ -13,3 +13,8 @@ export function getPdfLabels(locale?: string | null): PdfLabels {
     : DEFAULT_LOCALE;
   return messages[safeLocale].pdf;
 }
+
+/** Fills the `{page}` and `{total}` placeholders of the localized "Page X of Y" label. */
+export function formatPdfPageLabel(template: string, page: number, total: number): string {
+  return template.replace("{page}", String(page)).replace("{total}", String(total));
+}

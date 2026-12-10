@@ -385,7 +385,8 @@
     "total": "Total",
     "paymentMethod": "Forma de pagament",
     "bankTransfer": "Transferència bancària",
-    "disclaimer": "Assegurança de responsabilitat civil en l'àmbit de la construcció"
+    "disclaimer": "Assegurança de responsabilitat civil en l'àmbit de la construcció",
+    "pageOf": "Pàgina {page} de {total}"
   },
   "dashboard": {
     "newBudget": "+ Nou pressupost",
