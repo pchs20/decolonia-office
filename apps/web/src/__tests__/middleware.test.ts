@@ -103,3 +103,17 @@ describe("middleware — authenticated and allowlisted", () => {
     expect(NextResponse.next).toHaveBeenCalled();
   });
 });
+
+describe("middleware — draft preview endpoints", () => {
+  it.each(["/api/budgets/preview-pdf", "/api/invoices/preview-pdf"])("rejects unauthenticated %s with 401", pathname => {
+    middleware(mockReq(pathname));
+
+    expect(NextResponse.json).toHaveBeenCalledWith({ error: "Unauthorized" }, { status: 401 });
+  });
+
+  it.each(["/api/budgets/preview-pdf", "/api/invoices/preview-pdf"])("rejects %s for emails outside the allowlist", pathname => {
+    middleware(mockReq(pathname, { user: { email: "other@example.com" } }));
+
+    expect(NextResponse.json).toHaveBeenCalledWith({ error: "Forbidden" }, { status: 403 });
+  });
+});

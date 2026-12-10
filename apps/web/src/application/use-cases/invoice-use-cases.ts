@@ -8,6 +8,7 @@ import { WorkerRepository } from "@/application/outbound/worker-repository";
 import { TaxRepository } from "@/application/outbound/tax-repository";
 import { ClientSnapshot } from "@/domain/value-objects/client-snapshot";
 import { PricingMode } from "@/domain/value-objects/pricing-mode";
+import { calculateDocumentTotals } from "@/domain/value-objects/document-totals";
 import { WorkerSnapshot } from "@/domain/value-objects/worker-snapshot";
 import { DocumentIdentifierSource, validateDocumentIdentifier } from "@/domain/value-objects/document-identifier";
 
@@ -118,25 +119,16 @@ export async function calculateInvoiceTotals(
   const invoice = await invoiceRepo.getById(invoiceId);
   const items = await jobItemRepo.findByDocumentId(invoiceId);
 
-  let subtotal = 0;
-  if (invoice.pricingMode === "manual-subtotal") {
-    subtotal = invoice.manualSubtotalAmount ?? 0;
-  } else {
-    for (const item of items) {
-      if (item.totalPrice !== null) {
-        subtotal += item.totalPrice;
-      } else if (item.quantity !== null && item.unitPrice !== null) {
-        subtotal += item.quantity * item.unitPrice;
-      }
-    }
-  }
+  const { subtotalAmount, taxAmount, totalAmount } = calculateDocumentTotals({
+    pricingMode: invoice.pricingMode,
+    manualSubtotalAmount: invoice.manualSubtotalAmount,
+    items,
+    taxRate: invoice.taxSnapshot ? invoice.taxSnapshot.rate : null
+  });
 
-  const taxAmount = invoice.taxSnapshot ? (subtotal * invoice.taxSnapshot.rate) / 100 : 0;
-  const total = subtotal + taxAmount;
-
-  invoice.subtotalAmount = subtotal;
+  invoice.subtotalAmount = subtotalAmount;
   invoice.taxAmount = taxAmount;
-  invoice.totalAmount = total;
+  invoice.totalAmount = totalAmount;
   invoice.updatedAt = new Date();
 
   return invoiceRepo.update(invoice);

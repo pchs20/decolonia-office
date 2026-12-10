@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-interface JobItemFormData {
+export interface JobItemFormData {
   title: string;
   description?: string;
   quantity?: number | null;
@@ -19,6 +19,8 @@ interface JobItemFormProps {
   brandColor?: "budgets" | "invoices";
   embedded?: boolean;
   onDirtyChange?: (isDirty: boolean) => void;
+  /** Reports the values being typed (null once the form closes) so a preview can show the item before it is added. */
+  onValuesChange?: (values: JobItemFormData | null) => void;
 }
 
 const submitButtonClasses = {
@@ -46,7 +48,8 @@ export function JobItemForm({
   submitLabel,
   brandColor = "budgets",
   embedded = false,
-  onDirtyChange
+  onDirtyChange,
+  onValuesChange
 }: JobItemFormProps) {
   const { t } = useTranslation();
   const initialTitle = initialData?.title || "";
@@ -118,6 +121,20 @@ export function JobItemForm({
       onDirtyChange?.(false);
     };
   }, [onDirtyChange]);
+
+  const onValuesChangeRef = useRef(onValuesChange);
+  onValuesChangeRef.current = onValuesChange;
+  const valuesSignature = JSON.stringify(normalizedFormData);
+
+  useEffect(() => {
+    onValuesChangeRef.current?.(JSON.parse(valuesSignature));
+  }, [valuesSignature]);
+
+  useEffect(() => {
+    return () => {
+      onValuesChangeRef.current?.(null);
+    };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;

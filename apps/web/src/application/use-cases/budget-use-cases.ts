@@ -8,6 +8,7 @@ import { WorkerRepository } from "@/application/outbound/worker-repository";
 import { TaxRepository } from "@/application/outbound/tax-repository";
 import { ClientSnapshot } from "@/domain/value-objects/client-snapshot";
 import { PricingMode } from "@/domain/value-objects/pricing-mode";
+import { calculateDocumentTotals } from "@/domain/value-objects/document-totals";
 import { WorkerSnapshot } from "@/domain/value-objects/worker-snapshot";
 import { DocumentIdentifierSource, validateDocumentIdentifier } from "@/domain/value-objects/document-identifier";
 
@@ -115,25 +116,16 @@ export async function calculateBudgetTotals(
   const budget = await budgetRepo.getById(budgetId);
   const items = await jobItemRepo.findByDocumentId(budgetId);
 
-  let subtotal = 0;
-  if (budget.pricingMode === "manual-subtotal") {
-    subtotal = budget.manualSubtotalAmount ?? 0;
-  } else {
-    for (const item of items) {
-      if (item.totalPrice !== null) {
-        subtotal += item.totalPrice;
-      } else if (item.quantity !== null && item.unitPrice !== null) {
-        subtotal += item.quantity * item.unitPrice;
-      }
-    }
-  }
+  const { subtotalAmount, taxAmount, totalAmount } = calculateDocumentTotals({
+    pricingMode: budget.pricingMode,
+    manualSubtotalAmount: budget.manualSubtotalAmount,
+    items,
+    taxRate: budget.taxSnapshot ? budget.taxSnapshot.rate : null
+  });
 
-  const taxAmount = budget.taxSnapshot ? (subtotal * budget.taxSnapshot.rate) / 100 : 0;
-  const total = subtotal + taxAmount;
-
-  budget.subtotalAmount = subtotal;
+  budget.subtotalAmount = subtotalAmount;
   budget.taxAmount = taxAmount;
-  budget.totalAmount = total;
+  budget.totalAmount = totalAmount;
   budget.updatedAt = new Date();
 
   return budgetRepo.update(budget);

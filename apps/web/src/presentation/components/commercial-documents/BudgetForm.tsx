@@ -27,6 +27,10 @@ import {
 import { DocumentSequenceService } from "@/presentation/api-clients/document-sequence.service";
 import { dateInputToUtcIso, formatDateInputFromUtcValue, formatLocalDateInput, isValidDateInput } from "@/presentation/utils/date-input";
 import { LocalizedDatePicker } from "@/presentation/components/commercial-documents/LocalizedDatePicker";
+import { DocumentEditorLayout } from "@/presentation/components/document-preview/DocumentEditorLayout";
+import { PdfPreview } from "@/presentation/components/document-preview/PdfPreview";
+import { usePdfPreview } from "@/presentation/components/document-preview/usePdfPreview";
+import { buildPreviewDraft, PreviewItemInput } from "@/presentation/components/document-preview/build-preview-draft";
 
 interface BudgetFormProps {
   budget?: BudgetResponse;
@@ -103,6 +107,27 @@ export function BudgetForm({ budget, initialClientId, initialItems = [], onSucce
   );
 
   const isDirty = initialFormSignature !== currentFormSignature;
+
+  // Live PDF preview: rendered by the server from this unsaved state, never written back to the form.
+  const [typingItem, setTypingItem] = useState<PreviewItemInput | null>(null);
+  const [pageCount, setPageCount] = useState<number | null>(null);
+  const previewDraft = useMemo(
+    () => buildPreviewDraft({
+      number: formData.number,
+      clientSnapshot,
+      workerSnapshot,
+      taxId: formData.taxId,
+      pricingMode: formData.pricingMode,
+      manualSubtotalAmount: formData.manualSubtotalAmount,
+      items: formItems,
+      typingItem,
+      editingItemId,
+      dateField: "deliveredAt",
+      dateValue: formData.deliveredAt
+    }),
+    [formData, clientSnapshot, workerSnapshot, formItems, typingItem, editingItemId]
+  );
+  const preview = usePdfPreview("/api/budgets/preview-pdf", previewDraft);
 
   const selectedTaxRate = (() => {
     const selected = taxes.find(tax => tax.id === formData.taxId);
@@ -564,7 +589,7 @@ export function BudgetForm({ budget, initialClientId, initialItems = [], onSucce
     onCancel();
   };
 
-  return (
+  const formElement = (
     <form onSubmit={handleSubmit} className="space-y-6 p-4 bg-white rounded-lg border">
       <h2 className="text-2xl font-bold">
         {isEditing ? t("budgets.form.editTitle") : t("budgets.form.newTitle")}
@@ -744,6 +769,7 @@ export function BudgetForm({ budget, initialClientId, initialItems = [], onSucce
               }
               onSubmit={handleDraftItemSubmit}
               onDirtyChange={setIsItemFormDirty}
+              onValuesChange={setTypingItem}
               onCancel={() => {
                 if (isItemFormDirty) {
                   const shouldDiscard = window.confirm(t("common.unsavedChanges"));
@@ -868,5 +894,13 @@ export function BudgetForm({ budget, initialClientId, initialItems = [], onSucce
         </button>
       </div>
     </form>
+  );
+
+  return (
+    <DocumentEditorLayout
+      form={formElement}
+      pageCount={pageCount}
+      preview={<PdfPreview preview={preview} pageCount={pageCount} onPageCount={setPageCount} />}
+    />
   );
 }

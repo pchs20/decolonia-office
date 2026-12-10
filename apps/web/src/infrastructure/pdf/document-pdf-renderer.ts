@@ -4,6 +4,7 @@ import { BudgetRepository } from "@/application/outbound/budget-repository";
 import { InvoiceRepository } from "@/application/outbound/invoice-repository";
 import { JobItemRepository } from "@/application/outbound/job-item-repository";
 import { DocumentPdfRenderer } from "@/application/outbound/backup-export-ports";
+import { DraftPdfRenderer } from "@/application/outbound/draft-pdf-renderer";
 import { mapBudgetToResponse } from "@/api/mappers/budget-mapper";
 import { mapInvoiceToResponse } from "@/api/mappers/invoice-mapper";
 import { mapJobItemToResponse } from "@/api/mappers/job-item-mapper";
@@ -19,7 +20,7 @@ export interface DocumentPdfRendererDependencies {
 
 export function createDocumentPdfRenderer(
   dependencies: DocumentPdfRendererDependencies
-): DocumentPdfRenderer {
+): DocumentPdfRenderer & DraftPdfRenderer {
   return {
     async getBudgetNumber(documentId) {
       const budget = await dependencies.budgetRepository.getById(documentId);
@@ -51,6 +52,30 @@ export function createDocumentPdfRenderer(
         dependencies.jobItemRepository.findByDocumentId(documentId),
         loadPdfImage("invoice")
       ]);
+      const buffer = await renderToBuffer(
+        React.createElement(InvoiceDocument, {
+          invoice: mapInvoiceToResponse(invoice),
+          items: items.map(mapJobItemToResponse),
+          labels: getPdfLabels(locale),
+          imageSource
+        }) as React.ReactElement
+      );
+      return new Uint8Array(buffer);
+    },
+    async renderBudgetDraftPdf(budget, items, locale) {
+      const imageSource = await loadPdfImage("budget");
+      const buffer = await renderToBuffer(
+        React.createElement(BudgetDocument, {
+          budget: mapBudgetToResponse(budget),
+          items: items.map(mapJobItemToResponse),
+          labels: getPdfLabels(locale),
+          imageSource
+        }) as React.ReactElement
+      );
+      return new Uint8Array(buffer);
+    },
+    async renderInvoiceDraftPdf(invoice, items, locale) {
+      const imageSource = await loadPdfImage("invoice");
       const buffer = await renderToBuffer(
         React.createElement(InvoiceDocument, {
           invoice: mapInvoiceToResponse(invoice),

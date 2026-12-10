@@ -30,6 +30,10 @@ import { DocumentSequenceService } from "@/presentation/api-clients/document-seq
 import { formatDocumentNumber } from "@/presentation/utils/document-number";
 import { dateInputToUtcIso, formatDateInputFromUtcValue, formatLocalDateInput, isValidDateInput } from "@/presentation/utils/date-input";
 import { LocalizedDatePicker } from "@/presentation/components/commercial-documents/LocalizedDatePicker";
+import { DocumentEditorLayout } from "@/presentation/components/document-preview/DocumentEditorLayout";
+import { PdfPreview } from "@/presentation/components/document-preview/PdfPreview";
+import { usePdfPreview } from "@/presentation/components/document-preview/usePdfPreview";
+import { buildPreviewDraft, PreviewItemInput } from "@/presentation/components/document-preview/build-preview-draft";
 
 interface InvoiceFormProps {
   invoice?: InvoiceResponse;
@@ -106,6 +110,27 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
   );
 
   const isDirty = initialFormSignature !== currentFormSignature;
+
+  // Live PDF preview: rendered by the server from this unsaved state, never written back to the form.
+  const [typingItem, setTypingItem] = useState<PreviewItemInput | null>(null);
+  const [pageCount, setPageCount] = useState<number | null>(null);
+  const previewDraft = useMemo(
+    () => buildPreviewDraft({
+      number: formData.number,
+      clientSnapshot,
+      workerSnapshot,
+      taxId: formData.taxId,
+      pricingMode: formData.pricingMode,
+      manualSubtotalAmount: formData.manualSubtotalAmount,
+      items: formItems,
+      typingItem,
+      editingItemId,
+      dateField: "issuedAt",
+      dateValue: formData.issuedAt
+    }),
+    [formData, clientSnapshot, workerSnapshot, formItems, typingItem, editingItemId]
+  );
+  const preview = usePdfPreview("/api/invoices/preview-pdf", previewDraft);
 
   const selectedTaxRate = (() => {
     const selected = taxes.find(tax => tax.id === formData.taxId);
@@ -597,7 +622,7 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
     onCancel();
   };
 
-  return (
+  const formElement = (
     <form onSubmit={handleSubmit} className="space-y-6 p-4 bg-white rounded-lg border">
       <h2 className="text-2xl font-bold">
         {isEditing ? t("invoices.form.editTitle") : t("invoices.form.newTitle")}
@@ -777,6 +802,7 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
             }
             onSubmit={handleDraftItemSubmit}
             onDirtyChange={setIsItemFormDirty}
+            onValuesChange={setTypingItem}
             onCancel={() => {
               if (isItemFormDirty) {
                 const shouldDiscard = window.confirm(t("common.unsavedChanges"));
@@ -920,5 +946,13 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
         </button>
       </div>
     </form>
+  );
+
+  return (
+    <DocumentEditorLayout
+      form={formElement}
+      pageCount={pageCount}
+      preview={<PdfPreview preview={preview} pageCount={pageCount} onPageCount={setPageCount} />}
+    />
   );
 }
