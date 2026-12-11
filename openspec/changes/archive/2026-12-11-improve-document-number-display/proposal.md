@@ -4,7 +4,7 @@ On budget and invoice forms, the document-number input is visually cramped besid
 
 ## What Changes
 
-- Give the document-number input more horizontal space in both create and edit forms for budgets and invoices, without imposing a restrictive maximum that hides long custom identifiers.
+- Match the number input and reset action to the delivery-date input-and-button layout in both create and edit forms, while preserving support for long custom identifiers.
 - Keep the create-only reset button label on one line and shorten its localized wording (for example, `Restablecer (2347)`).
 - Preserve existing identifier behavior: resetting restores the automatic suggestion and automatic source mode.
 
