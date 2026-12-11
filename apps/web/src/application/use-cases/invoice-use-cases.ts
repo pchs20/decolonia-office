@@ -11,6 +11,7 @@ import { PricingMode } from "@/domain/value-objects/pricing-mode";
 import { calculateDocumentTotals } from "@/domain/value-objects/document-totals";
 import { WorkerSnapshot } from "@/domain/value-objects/worker-snapshot";
 import { DocumentIdentifierSource, validateDocumentIdentifier } from "@/domain/value-objects/document-identifier";
+import { formatAutomaticInvoiceNumber } from "@/domain/value-objects/invoice-number";
 
 export async function createInvoice(
   clientId: string,
@@ -38,7 +39,7 @@ export async function createInvoice(
   const currentYear = new Date().getFullYear();
   const invoiceNumber = identifierSource === "custom" && customNumber
     ? validateDocumentIdentifier(customNumber)
-    : `${await settingsRepo.allocateNumber("invoice", currentYear)}/${currentYear}`;
+    : formatAutomaticInvoiceNumber(await settingsRepo.allocateNumber("invoice", currentYear), currentYear);
 
   const clientSnapshot: ClientSnapshot = clientSnapshotOverride ?? {
     name: client.name,

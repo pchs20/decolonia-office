@@ -2,7 +2,8 @@ import { createBudgetRecord, deleteBudgetRecord, duplicateBudgetRecord } from "@
 import {
   createInvoiceRecord,
   deleteInvoiceRecord,
-  duplicateInvoiceRecord
+  duplicateInvoiceRecord,
+  listInvoices
 } from "@/infrastructure/persistence/postgres/repositories/invoice-repository";
 
 const query = jest.fn();
@@ -62,7 +63,7 @@ function invoiceRow() {
   return {
     ...budgetRow(),
     id: "invoice-new",
-    number: "4/2026",
+    number: `${new Date().getFullYear()}4`,
     issued_at: new Date("2026-10-04T00:00:00.000Z"),
     source_budget_id: "budget-1"
   };
@@ -213,21 +214,37 @@ describe("commercial document duplication repositories", () => {
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ id: "invoice-1" }] })
       .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [{ invoice_next_numbers: { "2026": 4 } }] })
+      .mockResolvedValueOnce({
+        rows: [{ invoice_next_numbers: { [String(new Date().getFullYear())]: 4 } }]
+      })
       .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [invoiceRow()] })
+      .mockResolvedValueOnce({ rows: [{ ...invoiceRow(), identifier_source: "automatic" }] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] });
 
     const result = await duplicateInvoiceRecord("invoice-1");
 
-    expect(result.number).toBe("4/2026");
+    expect(result.number).toBe(`${new Date().getFullYear()}4`);
+    expect(result.identifierSource).toBe("automatic");
     expect(result.sourceBudgetId).toBe("budget-1");
     expect(result.issuedAt).toEqual(expect.any(Date));
     const invoiceInsert = query.mock.calls.find(([sql]) => String(sql).includes("INSERT INTO invoices"));
     expect(invoiceInsert?.[0]).toContain("SELECT $1, $2, identifier_source, client_id");
+    expect((invoiceInsert?.[1] as unknown[])[1]).toBe(`${new Date().getFullYear()}4`);
     expect(query).toHaveBeenLastCalledWith("COMMIT");
     expect(release).toHaveBeenCalledTimes(1);
+  });
+
+  it("continues to find invoices with legacy identifiers by number", async () => {
+    poolQuery
+      .mockResolvedValueOnce({ rows: [{ ...invoiceRow(), number: "4/2026" }] })
+      .mockResolvedValueOnce({ rows: [{ total: "1" }] });
+
+    const result = await listInvoices(1, 20, undefined, undefined, "4/2026");
+
+    expect(result.invoices[0]?.number).toBe("4/2026");
+    expect(String(poolQuery.mock.calls[0][0])).toContain("number ILIKE $1");
+    expect(poolQuery.mock.calls[0][1]).toEqual(["%4/2026%", 20, 0]);
   });
 
   it("does not allocate a budget number when the source does not exist", async () => {

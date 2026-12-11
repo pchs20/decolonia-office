@@ -28,6 +28,7 @@ import {
 } from "@/presentation/components/commercial-documents/document-party-snapshot";
 import { DocumentSequenceService } from "@/presentation/api-clients/document-sequence.service";
 import { formatDocumentNumber } from "@/presentation/utils/document-number";
+import { formatAutomaticInvoiceNumber } from "@/domain/value-objects/invoice-number";
 import { dateInputToUtcIso, formatDateInputFromUtcValue, formatLocalDateInput, isValidDateInput } from "@/presentation/utils/date-input";
 import { LocalizedDatePicker } from "@/presentation/components/commercial-documents/LocalizedDatePicker";
 import { DocumentEditorLayout } from "@/presentation/components/document-preview/DocumentEditorLayout";
@@ -205,7 +206,7 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
     void DocumentSequenceService.getAll(year).then(response => {
       const sequence = response.sequences.find(item => item.documentType === "invoice");
       if (sequence) {
-        const value = `${sequence.nextNumber}/${year}`;
+        const value = formatAutomaticInvoiceNumber(sequence.nextNumber, year);
         setAutomaticNumber(value);
         setFormData(prev => prev.identifierSource === "automatic" ? { ...prev, number: value } : prev);
       }

@@ -7,7 +7,7 @@ The system SHALL allow users to create a new invoice with a client, optional not
 
 #### Scenario: Successful invoice creation
 - **WHEN** user fills out the new invoice form with required fields (client) and a primary worker is configured
-- **THEN** system creates an invoice with auto-assigned year-scoped sequential number, the primary worker snapshot captured automatically, empty job items, and current timestamp
+- **THEN** system creates an invoice with an auto-assigned year-scoped sequential number in the format `<year><sequence>` (for example, invoice sequence 30 in 2026 is stored as `202630`), the primary worker snapshot captured automatically, empty job items, and current timestamp
 
 #### Scenario: Invoice creation blocked with no primary worker
 - **WHEN** a user opens the new invoice form and no primary worker is configured in Settings
@@ -15,7 +15,7 @@ The system SHALL allow users to create a new invoice with a client, optional not
 
 #### Scenario: Invoice assigned with year-scoped sequential number
 - **WHEN** a new invoice is created
-- **THEN** system assigns a year-scoped sequential number (e.g., Invoice #1/2026, #2/2026 in 2026; #1/2027, #2/2027 in 2027)
+- **THEN** system assigns a year-scoped sequential number with the year directly followed by the sequence and no separator (e.g., invoice #20261, #20262 in 2026; invoice #20271, #20272 in 2027)
 
 #### Scenario: Link invoice to existing budget
 - **WHEN** user selects a source budget during invoice creation
@@ -113,8 +113,8 @@ The system SHALL display a paginated list of invoices with client name, number, 
 - **THEN** system displays only invoices issued in that year
 
 #### Scenario: Search by invoice number
-- **WHEN** user searches for an invoice number (e.g., "Invoice #42/2026")
-- **THEN** system returns matching invoices
+- **WHEN** user searches for an invoice number (e.g., "Invoice #202642" or legacy "Invoice #42/2026")
+- **THEN** system returns matching invoices, including invoices whose existing identifiers retain the previous format
 
 ### Requirement: View invoice snapshot
 The system SHALL display a read-only view of an invoice with all materialized snapshots and totals.
