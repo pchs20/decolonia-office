@@ -285,7 +285,7 @@
       "calculatedTotal": "Calculated total"
     },
     "identifier": {
-      "resetAutomatic": "Reset to automatic",
+      "resetAutomatic": "Reset",
       "duplicateWarning": "The identifier {{identifier}} is already used by another document of the same type. Submit again to confirm."
     },
     "errors": {

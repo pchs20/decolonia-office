@@ -14,7 +14,7 @@ The system SHALL preserve the current automatic allocation flow when a document 
 - **THEN** the system allocates the next invoice sequence value for the current year and stores it as `<year><sequence>` (for example, sequence 30 in 2026 is stored as `202630`)
 
 #### Scenario: Reset a custom identifier to automatic mode
-- **WHEN** a user edits the suggested identifier during creation and then selects "Reset to automatic"
+- **WHEN** a user edits the suggested identifier during creation and activates the localized reset action
 - **THEN** the form restores the original automatic suggestion and submits the document in automatic mode
 
 ### Requirement: Users can provide a custom identifier
@@ -35,6 +35,21 @@ The system SHALL allow a user to switch a budget or invoice creation form from a
 #### Scenario: Reject invalid identifier
 - **WHEN** a user submits an empty identifier, an identifier longer than 255 characters, or one containing a control character
 - **THEN** the system rejects the request with a validation error and does not modify or create the document
+
+### Requirement: Document-number controls remain readable in budget and invoice forms
+The system SHALL provide the document-number input with enough horizontal space to make typical identifiers easier to read in both creation and editing forms for budgets and invoices. The input SHALL continue to support the existing custom-identifier length and validation rules. In creation forms, the reset action SHALL remain on one line and use concise localized wording, showing the automatic suggestion inline when one is available.
+
+#### Scenario: View document-number input while creating or editing
+- **WHEN** a user opens a budget or invoice creation or editing form
+- **THEN** the document-number input is visibly wider than the current cramped layout and remains usable for supported custom identifiers
+
+#### Scenario: View automatic reset action during creation
+- **WHEN** a user opens a budget or invoice creation form and an automatic identifier suggestion is available
+- **THEN** the reset action is displayed on one line with a concise localized label and the suggested identifier inline
+
+#### Scenario: Reset a custom identifier during creation
+- **WHEN** a user changes the suggested identifier and activates the reset action
+- **THEN** the form restores the automatic suggestion and submits the document in automatic mode
 
 ### Requirement: Duplicate identifiers produce warnings but are confirmable
 The system SHALL detect an existing identifier within the same document type and SHALL communicate a duplicate warning before completing an unconfirmed create or update. The system SHALL allow the user to explicitly confirm the duplicate and proceed.
