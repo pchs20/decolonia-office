@@ -37,15 +37,15 @@ The system SHALL allow a user to switch a budget or invoice creation form from a
 - **THEN** the system rejects the request with a validation error and does not modify or create the document
 
 ### Requirement: Document-number controls remain readable in budget and invoice forms
-The system SHALL provide the document-number input with enough horizontal space to make typical identifiers easier to read in both creation and editing forms for budgets and invoices. The input SHALL continue to support the existing custom-identifier length and validation rules. In creation forms, the reset action SHALL remain on one line and use concise localized wording, showing the automatic suggestion inline when one is available.
+The system SHALL display the document-number input beside the reset action, following the delivery-date input-and-button layout. The number input SHALL use the same width as the delivery-date input and continue to support the existing custom-identifier length and validation rules. In creation forms, the reset action SHALL remain on one line and use concise localized wording, showing the automatic suggestion inline when one is available.
 
 #### Scenario: View document-number input while creating or editing
 - **WHEN** a user opens a budget or invoice creation or editing form
-- **THEN** the document-number input is visibly wider than the current cramped layout and remains usable for supported custom identifiers
+- **THEN** the document-number input has the same width as the delivery-date input and remains usable for supported custom identifiers
 
 #### Scenario: View automatic reset action during creation
 - **WHEN** a user opens a budget or invoice creation form and an automatic identifier suggestion is available
-- **THEN** the reset action is displayed on one line with a concise localized label and the suggested identifier inline
+- **THEN** the reset action is displayed beside the number input on one line with a concise localized label and the suggested identifier inline
 
 #### Scenario: Reset a custom identifier during creation
 - **WHEN** a user changes the suggested identifier and activates the reset action
