@@ -16,6 +16,13 @@ import { CommercialDocumentSettingsService } from "@/presentation/api-clients/co
 import { InvoiceService } from "@/presentation/api-clients/invoice.service";
 import { JobItemForm } from "@/presentation/components/commercial-documents/JobItemForm";
 import { JobItemDisplay, JobItemsTable } from "@/presentation/components/commercial-documents/JobItemsTable";
+import {
+  documentIdentifierInputClassName,
+  documentIdentifierResetButtonClassName,
+  documentIdentifierRowClassName,
+  formatIdentifierResetLabel,
+  getAutomaticIdentifierResetValues
+} from "@/presentation/components/commercial-documents/identifier-reset";
 import { DocumentPartySnapshotSection } from "@/presentation/components/commercial-documents/DocumentPartySnapshotSection";
 import {
   DocumentPartySnapshotField,
@@ -630,14 +637,14 @@ export function InvoiceForm({ invoice, initialClientId, initialItems = [], onSuc
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-4 md:gap-8">
-        <div className="flex items-end gap-2">
-          <div className="flex-1">
+        <div className={documentIdentifierRowClassName}>
+          <div className={documentIdentifierInputClassName}>
             <label className="block text-sm font-medium mb-1">{t("commercialDocuments.fields.number")}</label>
             <input name="number" value={formData.number} onChange={e => setFormData(prev => ({ ...prev, number: e.target.value, identifierSource: "custom" }))} className="w-full px-3 py-2 border rounded" />
           </div>
           {!isEditing && (
-            <button type="button" onClick={() => setFormData(prev => ({ ...prev, identifierSource: "automatic" }))} className="px-3 py-2 border rounded text-sm">
-              {automaticNumber ? `${t("commercialDocuments.identifier.resetAutomatic")} (${automaticNumber})` : t("commercialDocuments.identifier.resetAutomatic")}
+            <button type="button" onClick={() => setFormData(prev => ({ ...prev, ...getAutomaticIdentifierResetValues(automaticNumber) }))} className={documentIdentifierResetButtonClassName}>
+              {formatIdentifierResetLabel(t("commercialDocuments.identifier.resetAutomatic"), automaticNumber)}
             </button>
           )}
         </div>
