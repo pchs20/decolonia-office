@@ -102,7 +102,7 @@ describe("invoice use-cases", () => {
       createdAt: new Date(),
       updatedAt: new Date()
     });
-    settingsRepo.allocateNumber.mockResolvedValueOnce(7);
+    settingsRepo.allocateNumber.mockResolvedValueOnce(30);
     invoiceRepo.create.mockImplementation(async invoice => invoice);
 
     const created = await createInvoice(
@@ -125,8 +125,8 @@ describe("invoice use-cases", () => {
       new Date("2026-11-20T00:00:00.000Z")
     );
 
-    expect(settingsRepo.allocateNumber).toHaveBeenCalled();
-    expect(created.number).toContain("7/");
+    expect(settingsRepo.allocateNumber).toHaveBeenCalledWith("invoice", new Date().getFullYear());
+    expect(created.number).toBe(`${new Date().getFullYear()}30`);
     expect(created.sourceBudgetId).toBe("b-1");
     expect(created.identifierSource).toBe("automatic");
     expect(created.issuedAt).toEqual(new Date("2026-11-20T00:00:00.000Z"));

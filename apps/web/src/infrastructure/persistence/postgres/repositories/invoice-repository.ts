@@ -5,6 +5,7 @@ import { Invoice } from "@/domain/entities/invoice";
 import { InvoiceRepository } from "@/application/outbound/invoice-repository";
 import { InvoiceRow } from "@/infrastructure/persistence/postgres/models/invoice-row";
 import { mapInvoiceRow } from "@/infrastructure/persistence/postgres/mappers/invoice-row-mapper";
+import { formatAutomaticInvoiceNumber } from "@/domain/value-objects/invoice-number";
 
 async function querySingleInvoice(sql: string, params: unknown[]): Promise<Invoice> {
   await ensureDatabaseReady();
@@ -393,7 +394,7 @@ export async function duplicateInvoiceRecord(id: string): Promise<Invoice> {
         worker_snapshot_bank_account, tax_snapshot_name, tax_snapshot_rate, tax_snapshot_behavior,
         pricing_mode, manual_subtotal_amount, subtotal_amount, tax_amount, total_amount,
         created_at, updated_at`,
-       [newId, `${number}/${year}`, id, now]
+       [newId, formatAutomaticInvoiceNumber(number, year), id, now]
     );
     const invoiceRow = result.rows[0];
     if (!invoiceRow) {
