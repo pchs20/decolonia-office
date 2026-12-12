@@ -22,9 +22,9 @@ describe("identifier reset presentation", () => {
     });
   });
 
-  test("uses a responsive row, flexible input, and one-line reset control", () => {
-    expect(documentIdentifierRowClassName).toContain("lg:flex-row");
-    expect(documentIdentifierInputClassName).toContain("min-w-0");
+  test("matches the delivery-date input width and keeps the reset control alongside it", () => {
+    expect(documentIdentifierRowClassName).toBe("flex items-end gap-2");
+    expect(documentIdentifierInputClassName).toContain("w-48");
     expect(documentIdentifierResetButtonClassName).toContain("whitespace-nowrap");
   });
 });
