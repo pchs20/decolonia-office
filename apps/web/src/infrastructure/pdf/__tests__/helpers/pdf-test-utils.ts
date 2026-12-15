@@ -22,7 +22,7 @@ const EXTRACT_SCRIPT = path.join(__dirname, "extract-pdf-pages.mjs");
 
 export type PdfPages = string[][];
 
-function party(name: string): DocumentPartySchema & { id: string } {
+export function party(name: string): DocumentPartySchema & { id: string } {
   return {
     id: name,
     name,
@@ -93,16 +93,18 @@ export function extractPages(buffer: Uint8Array): PdfPages {
   }
 }
 
-export async function renderBudgetPages(items: JobItemResponse[], locale = "es"): Promise<PdfPages> {
-  const budget = { ...baseDocument, number: BUDGET_NUMBER, deliveredAt: new Date("2026-01-20T10:00:00Z") } as BudgetResponse;
+export type DocumentOverrides = Partial<Pick<BudgetResponse, "client" | "worker">>;
+
+export async function renderBudgetPages(items: JobItemResponse[], locale = "es", overrides: DocumentOverrides = {}): Promise<PdfPages> {
+  const budget = { ...baseDocument, ...overrides, number: BUDGET_NUMBER, deliveredAt: new Date("2026-01-20T10:00:00Z") } as BudgetResponse;
   const buffer = await renderToBuffer(
     React.createElement(BudgetDocument, { budget, items, labels: getPdfLabels(locale), imageSource }) as React.ReactElement<never>
   );
   return extractPages(new Uint8Array(buffer));
 }
 
-export async function renderInvoicePages(items: JobItemResponse[], locale = "es"): Promise<PdfPages> {
-  const invoice = { ...baseDocument, number: INVOICE_NUMBER, issuedAt: new Date("2026-01-20T10:00:00Z"), sourceBudgetId: null } as InvoiceResponse;
+export async function renderInvoicePages(items: JobItemResponse[], locale = "es", overrides: DocumentOverrides = {}): Promise<PdfPages> {
+  const invoice = { ...baseDocument, ...overrides, number: INVOICE_NUMBER, issuedAt: new Date("2026-01-20T10:00:00Z"), sourceBudgetId: null } as InvoiceResponse;
   const buffer = await renderToBuffer(
     React.createElement(InvoiceDocument, { invoice, items, labels: getPdfLabels(locale), imageSource }) as React.ReactElement<never>
   );

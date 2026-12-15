@@ -6,6 +6,7 @@ import { DocumentHeader } from "@/presentation/components/pdf/DocumentHeader";
 import { ContinuationTableHeader, JobItemsTable } from "@/presentation/components/pdf/JobItemsTable";
 import { ClosingBlock } from "@/presentation/components/pdf/ClosingBlock";
 import { PageFooter } from "@/presentation/components/pdf/PageFooter";
+import { WorkAddressBlock } from "@/presentation/components/pdf/WorkAddressBlock";
 import { PAGE_PADDING_BOTTOM } from "@/presentation/components/pdf/page-metrics";
 import { DocumentSummary } from "@/presentation/components/pdf/DocumentSummary";
 import { PdfLabels } from "@/presentation/i18n/pdf-translations";
@@ -65,6 +66,8 @@ export function InvoiceDocument({ invoice, items, labels, imageSource }: Invoice
         />
 
         <View style={styles.divider} />
+
+        <WorkAddressBlock address={invoice.client.workAddress} label={labels.workAddress} />
 
         <JobItemsTable
           items={items}

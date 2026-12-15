@@ -377,6 +377,7 @@
     "date": "Data",
     "client": "Client",
     "phone": "Tel.",
+    "workAddress": "Adreça del treball realitzat",
     "description": "Descripció",
     "quantity": "Quant.",
     "unitPrice": "Preu unit.",

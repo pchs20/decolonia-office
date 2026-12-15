@@ -26,6 +26,7 @@ const labels = {
   date: "Fecha",
   client: "Cliente",
   phone: "Tel.",
+  workAddress: "Dirección del trabajo realizado",
   description: "Descripción",
   quantity: "Cant.",
   unitPrice: "Precio unit.",
